@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Signup Page</title>
+
+<!-- Bootstrap -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+/* Background styling */
+body{
+    background: linear-gradient(135deg,#1a1a2e,#16213e,#0f3460);
+    height:100vh;
+}
+
+/* Signup card */
+.signup-box{
+    width:420px;
+    background:rgba(255,255,255,0.95);
+    padding:35px;
+    border-radius:20px;
+    box-shadow:0 15px 40px rgba(0,0,0,0.5);
+}
+
+/* Heading */
+.heading{
+    font-size:30px;
+    font-weight:bold;
+    text-align:center;
+    margin-bottom:10px;
+    color:#1a1a2e;
+}
+
+/* Line */
+.line{
+    width:70px;
+    height:4px;
+    background:linear-gradient(135deg,#00d4ff,#0099cc);
+    margin:10px auto 25px;
+    border-radius:5px;
+}
+
+/* Input fields */
+.inp{
+    width:100%;
+    padding:12px;
+    border-radius:10px;
+    border:2px solid #ddd;
+    margin-top:5px;
+    margin-bottom:15px;
+    transition:all 0.3s;
+}
+
+.inp:focus{
+    border-color:#00d4ff;
+    outline:none;
+    box-shadow:0 0 10px rgba(0,212,255,0.3);
+}
+
+/* Button */
+.submit-button{
+    width:100%;
+    background:linear-gradient(135deg,#00d4ff,#0099cc);
+    color:white;
+    padding:12px;
+    border:none;
+    border-radius:10px;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+.submit-button:hover{
+    transform:translateY(-2px);
+    box-shadow:0 8px 20px rgba(0,212,255,0.4);
+}
+
+/* Link */
+.anc{
+    text-decoration:none;
+    color:#00d4ff;
+    font-weight:bold;
+}
+.anc:hover{
+    text-decoration:underline;
+}
+
+/* Navbar */
+.navbar{
+    background: rgba(15,52,96,0.95);
+    backdrop-filter: blur(15px);
+    box-shadow:0 4px 20px rgba(0,0,0,0.3);
+}
+
+/* Brand */
+.navbar-brand{
+    font-weight:bold;
+    font-size:24px;
+    color:#00d4ff !important;
+    text-shadow:0 0 10px rgba(0,212,255,0.5);
+}
+
+/* Welcome section */
+.hero{
+    height:85vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+}
+
+/* Glass box */
+.hero-box{
+    padding:60px;
+    border-radius:25px;
+    background:rgba(255,255,255,0.1);
+    backdrop-filter:blur(25px);
+    box-shadow:0 25px 50px rgba(0,0,0,.7);
+    border:1px solid rgba(255,255,255,0.2);
+}
+
+/* Buttons */
+.btn-custom{
+    padding:12px 30px;
+    border-radius:12px;
+    font-weight:bold;
+    margin:10px;
+    transition:all 0.3s;
+}
+
+.btn-login{
+    background:linear-gradient(135deg,#00d4ff,#0099cc);
+    color:white;
+    border:none;
+}
+
+.btn-signup{
+    background:linear-gradient(135deg,#e94560,#c72c41);
+    color:white;
+    border:none;
+}
+
+.btn-custom:hover{
+    transform:translateY(-3px);
+    box-shadow:0 10px 25px rgba(0,212,255,0.4);
+}
+</style>
+
+</head>
+
+<body class="d-flex justify-content-center align-items-center">
+
+<!-- Navbar -->
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+<div class="container">
+    <a class="navbar-brand fw-bold" href="/">📝 TodoPage</a>
+
+    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navmenu">
+        <span class="navbar-toggler-icon"></span>
+    </button>
+
+   <div class="collapse navbar-collapse" id="navmenu">
+        <div class="ms-auto">
+
+            {% if user.is_authenticated %}
+            <a href="/logout/"
+               class="btn btn-outline-light rounded-pill px-4">
+                Logout
+            </a>
+
+            {% else %}
+            <a href="/login/"
+               class="btn btn-outline-light rounded-pill px-4 me-2">
+                Login
+            </a>
+
+            <a href="/signup/"
+               class="btn btn-warning rounded-pill px-4 fw-semibold">
+                Signup
+            </a>
+            {% endif %}
+
+        </div>
+    </div>
+</div>
+</nav>
+
+<div class="signup-box">
+<form method="post">
+{% csrf_token %}
+
+<div class="heading">Signup</div>
+<div class="line"></div>
+
+{% if messages %}
+{% for message in messages %}
+<div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert" style="border-radius:10px;">
+    {{ message }}
+    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+</div>
+{% endfor %}
+{% endif %}
+
+<div class="mb-3">
+<label><b>Username</b></label>
+<input type="text" required class="inp" placeholder="Enter your username" name="fnm">
+</div>
+
+<div class="mb-3">
+<label><b>Email</b></label>
+<input type="email" required class="inp" placeholder="Enter email" name="email">
+</div>
+
+<div class="mb-3">
+<label><b>Password</b></label>
+<input type="password" class="inp" placeholder="Enter password" name="pswd" required>
+</div>
+
+<input type="submit" class="submit-button" value="Signup">
+
+</form>
+
+<div class="text-center mt-3">
+<b>Already have an account?</b><br>
+<a class="anc" href="/login/">Login</a>
+</div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+
+<!--<div class="card shadow-lg p-4" style="width: 450px;">-->
+<!--    <h2 class="text-center mb-4">Welcome to Todo Page</h2>-->
+
+<!--    <form method="post">-->
+<!--        {% csrf_token %}-->
+
+<!--        {% for field in form %}-->
+<!--            <div class="mb-3">-->
+<!--                <label class="form-label">{{ field.label }}</label>-->
+<!--                <input type="{{ field.field.widget.input_type }}"-->
+<!--                       name="{{ field.name }}"-->
+<!--                       class="form-control"-->
+<!--                       placeholder="{{ field.label }}">-->
+<!--            </div>-->
+<!--        {% endfor %}-->
+
+<!--        <div class="text-center">-->
+<!--            <button class="btn btn-danger">Signup</button>-->
+<!--        </div>-->
+<!--        <div class="text-center">-->
+<!--            <p>I have already account</p>-->
+<!--        </div>-->
+<!--    </form>-->
+<!--</div>-->
+
+
